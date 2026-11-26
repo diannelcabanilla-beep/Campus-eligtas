@@ -1,0 +1,373 @@
+<<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Verification - Campus E-LIGTAS</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              red: '#DC2626',
+              'red-dark': '#991B1B',
+              'red-light': '#FEE2E2',
+              beige: '#F7F4EF',
+              'beige-sidebar': '#EFECE6',
+              'beige-border': '#E5E0D8',
+              muted: '#78716C'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+
+  <style>
+    body {
+      background-color: #F7F4EF;
+      color: #292524;
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-animate {
+      animation: modalPop 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex antialiased">
+
+  <!-- SIDEBAR (BEIGE & RED ACCENTS) -->
+  <aside class="w-64 bg-brand-beige-sidebar border-r border-brand-beige-border flex flex-col justify-between shrink-0 fixed top-0 bottom-0 left-0 z-50">
+    <div>
+      <!-- Brand Header -->
+      <div class="p-6 border-b border-brand-beige-border bg-white/40">
+        <h1 class="text-xl font-bold tracking-tight text-brand-red flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-2xl"></i> E-LIGTAS
+        </h1>
+        <p class="text-xs text-brand-muted mt-1 font-medium">Emergency Response System</p>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="p-4 space-y-1.5">
+        <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-stone-700 hover:bg-white hover:text-brand-red rounded-lg transition">
+          <i class="fa-solid fa-chart-line w-5 text-center text-stone-400"></i> Dashboard
+        </a>
+        <a href="verification.html" class="flex items-center gap-3 px-4 py-3 text-sm font-semibold text-brand-red bg-brand-red-light/80 border-l-4 border-brand-red rounded-r-lg shadow-sm">
+          <i class="fa-solid fa-circle-check w-5 text-center"></i> Verification
+        </a>
+        <a href="buildings.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-stone-700 hover:bg-white hover:text-brand-red rounded-lg transition">
+          <i class="fa-solid fa-building w-5 text-center text-stone-400"></i> IoT Device
+        </a>
+        <a href="reports.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-stone-700 hover:bg-white hover:text-brand-red rounded-lg transition">
+          <i class="fa-solid fa-file-lines w-5 text-center text-stone-400"></i> Reports
+        </a>
+        <a href="users.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-stone-700 hover:bg-white hover:text-brand-red rounded-lg transition">
+          <i class="fa-solid fa-users w-5 text-center text-stone-400"></i> Users
+        </a>
+        <a href="settings.html" class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-stone-700 hover:bg-white hover:text-brand-red rounded-lg transition">
+          <i class="fa-solid fa-gear w-5 text-center text-stone-400"></i> Settings
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Actions -->
+    <div class="p-4 border-t border-brand-beige-border space-y-2 bg-white/30">
+      <a href="index.html" class="flex items-center gap-3 px-4 py-2.5 text-sm font-medium text-stone-600 hover:bg-red-50 hover:text-brand-red rounded-lg transition">
+        <i class="fa-solid fa-right-from-bracket w-5 text-center"></i> Logout
+      </a>
+      <p class="text-[11px] text-brand-muted text-center pt-2 border-t border-brand-beige-border/50">
+        E-LIGTAS v1.0
+      </p>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="ml-64 flex-1 p-8 space-y-8 max-w-[1400px]">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="flex items-center justify-between bg-white px-6 py-4 rounded-xl border border-brand-beige-border shadow-sm">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-stone-800">Emergency Verification Center</h2>
+        <p class="text-sm text-brand-muted">Incident Assessment and Dispatch Authorization</p>
+      </div>
+
+      <span class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-lg bg-brand-beige border border-brand-beige-border text-stone-700 shadow-sm">
+        <i class="fa-solid fa-building-user text-brand-red"></i> University Emergency Office
+      </span>
+    </header>
+
+    <!-- INCOMING ALERT CARD -->
+    <section class="bg-white border border-brand-beige-border rounded-xl shadow-sm overflow-hidden">
+
+      <!-- Card Header -->
+      <div class="bg-brand-red px-6 py-3.5 text-white font-bold text-base flex items-center justify-between">
+        <span class="flex items-center gap-2.5">
+          <i class="fa-solid fa-triangle-exclamation animate-bounce"></i> Incoming Emergency Alert
+        </span>
+        <span class="text-xs bg-white/20 font-medium px-2.5 py-1 rounded">Emergency Level</span>
+      </div>
+
+      <div class="p-6 space-y-6">
+
+        <!-- Grid Data Area -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+          <!-- Alert Information -->
+          <div class="space-y-4">
+            <h3 class="text-base font-bold text-stone-800 pb-2 border-b border-brand-beige-border flex items-center gap-2">
+              <i class="fa-solid fa-circle-info text-brand-red"></i> Alert Information
+            </h3>
+
+            <div class="grid grid-cols-2 gap-y-3 text-sm">
+              <span class="text-brand-muted font-medium">Alert ID:</span>
+              <span class="font-bold text-stone-800">EL-2026001</span>
+
+              <span class="text-brand-muted font-medium">Detected Device:</span>
+              <span class="font-semibold text-stone-800">E-LIGTAS Node - Building A</span>
+
+              <span class="text-brand-muted font-medium">Emergency Type:</span>
+              <span class="font-bold text-amber-700 flex items-center gap-1">
+                <i class="fa-solid fa-house-chimney-crack"></i> Medical Needs
+              </span>
+
+              <span class="text-brand-muted font-medium">Location:</span>
+              <span class="font-semibold text-stone-800">Engineering Building</span>
+
+              <span class="text-brand-muted font-medium">Date & Time:</span>
+              <span class="font-medium text-stone-700">August 03, 2026 at 4:30 PM</span>
+            </div>
+          </div>
+
+          <!-- Sensor Data -->
+          <div class="space-y-4">
+            <h3 class="text-base font-bold text-stone-800 pb-2 border-b border-brand-beige-border flex items-center gap-2">
+              <i class="fa-solid fa-microchip text-brand-red"></i> Real-Time Sensor Telemetry
+            </h3>
+
+            <div class="space-y-3">
+              <!-- Vibration Badge -->
+              <div class="flex items-center justify-between p-3.5 rounded-lg bg-amber-50 border border-amber-200">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center gap-2">
+                  <i class="fa-solid fa-wave-square"></i> Emergency Level
+                </span>
+                <span class="text-sm font-extrabold text-amber-900 bg-amber-200/60 px-3 py-1 rounded-md">
+                  Level 1
+                </span>
+              </div>
+
+              <!-- Temperature Badge -->
+              <div class="flex items-center justify-between p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
+                  <i class="fa-solid fa-temperature-half"></i> Temperature
+                </span>
+                <span class="text-sm font-bold text-slate-800">
+                  29°C
+                </span>
+              </div>
+
+              <!-- Node Status Badge -->
+              <div class="flex items-center justify-between p-3.5 rounded-lg bg-emerald-50 border border-emerald-200">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-2">
+                  <i class="fa-solid fa-wifi"></i> Node Status
+                </span>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full border border-emerald-300">
+                  ● Online
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Verification Decision Action Box -->
+        <div class="p-5 rounded-xl bg-brand-beige border border-brand-beige-border space-y-4">
+          <div>
+            <h4 class="text-sm font-bold text-stone-800">Verification Decision</h4>
+            <p class="text-xs text-brand-muted mt-0.5">
+              Review telemetry parameters prior to broadcasting dispatch alerts to the DRRM Team.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3 pt-1">
+            <button type="button" onclick="confirmAlert()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs rounded-lg transition shadow-sm flex items-center gap-2">
+              <i class="fa-solid fa-circle-check"></i> Confirm Emergency
+            </button>
+
+            <button type="button" onclick="rejectAlert()" class="px-5 py-2.5 bg-brand-red hover:bg-brand-red-dark text-white font-semibold text-xs rounded-lg transition shadow-sm flex items-center gap-2">
+              <i class="fa-solid fa-circle-xmark"></i> Reject Alert
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- VERIFICATION HISTORY TABLE -->
+    <section class="bg-white border border-brand-beige-border rounded-xl p-5 shadow-sm space-y-4">
+      <h3 class="text-lg font-bold text-stone-800 flex items-center gap-2">
+        <i class="fa-solid fa-clock-rotate-left text-brand-muted"></i> Verification History
+      </h3>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm text-stone-700">
+          <thead class="bg-brand-beige text-xs uppercase font-bold text-stone-600 border-b border-brand-beige-border">
+            <tr>
+              <th scope="col" class="px-6 py-3.5">Alert ID</th>
+              <th scope="col" class="px-6 py-3.5">Building</th>
+              <th scope="col" class="px-6 py-3.5">Emergency Type</th>
+              <th scope="col" class="px-6 py-3.5">Decision Status</th>
+              <th scope="col" class="px-6 py-3.5">Action Taken</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-brand-beige-border">
+            <tr class="hover:bg-brand-beige/50 transition">
+              <td class="px-6 py-4 font-mono font-semibold text-stone-800">EL-2025999</td>
+              <td class="px-6 py-4 font-medium text-stone-800">Library</td>
+              <td class="px-6 py-4 text-stone-700">Earthquake</td>
+              <td class="px-6 py-4">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  Confirmed
+                </span>
+              </td>
+              <td class="px-6 py-4 text-stone-600">Dispatched to DRRM</td>
+            </tr>
+
+            <tr class="hover:bg-brand-beige/50 transition">
+              <td class="px-6 py-4 font-mono font-semibold text-stone-800">EL-2025998</td>
+              <td class="px-6 py-4 font-medium text-stone-800">Admin Building</td>
+              <td class="px-6 py-4 text-stone-700">Earthquake</td>
+              <td class="px-6 py-4">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-red-100 text-brand-red border border-red-200">
+                  Rejected
+                </span>
+              </td>
+              <td class="px-6 py-4 text-stone-600">Marked as False Alarm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CUSTOM POP-UP NOTIFICATION MODAL -->
+  <div id="verificationPopup" class="fixed inset-0 z-[100] hidden items-center justify-center bg-stone-900/50 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <div id="popupCard" class="modal-animate w-full max-w-md bg-white rounded-2xl border border-brand-beige-border shadow-2xl overflow-hidden">
+      <div class="p-6 flex items-start gap-4">
+        <div id="popupIconWrap" class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-red-100 text-brand-red">
+          <i id="popupIcon" class="fa-solid fa-circle-xmark text-xl"></i>
+        </div>
+        <div class="space-y-1 flex-1">
+          <h3 id="popupTitle" class="text-base font-bold text-stone-800">Alert Rejected</h3>
+          <p id="popupMessage" class="text-sm text-stone-600 leading-relaxed">
+            Alert rejected. No response required.
+          </p>
+        </div>
+      </div>
+
+      <div class="px-6 py-3.5 bg-brand-beige/70 border-t border-brand-beige-border flex justify-end">
+        <button id="popupCloseBtn" type="button" onclick="closeVerificationPopup()" class="px-5 py-2 bg-brand-red hover:bg-brand-red-dark text-white text-xs font-semibold rounded-lg transition shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-red/40">
+          OK
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script src="js/app.js"></script>
+  <script>
+    function openVerificationPopup(title, message, type) {
+      var modal = document.getElementById('verificationPopup');
+      var card = document.getElementById('popupCard');
+      var iconWrap = document.getElementById('popupIconWrap');
+      var icon = document.getElementById('popupIcon');
+      var titleEl = document.getElementById('popupTitle');
+      var messageEl = document.getElementById('popupMessage');
+      var closeBtn = document.getElementById('popupCloseBtn');
+
+      titleEl.textContent = title;
+      messageEl.textContent = message;
+
+      if (type === 'confirm') {
+        iconWrap.className = 'w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-emerald-100 text-emerald-600';
+        icon.className = 'fa-solid fa-circle-check text-xl';
+        closeBtn.className = 'px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg transition shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/40';
+      } else {
+        iconWrap.className = 'w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-red-100 text-brand-red';
+        icon.className = 'fa-solid fa-circle-xmark text-xl';
+        closeBtn.className = 'px-5 py-2 bg-brand-red hover:bg-brand-red-dark text-white text-xs font-semibold rounded-lg transition shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-red/40';
+      }
+
+      card.classList.remove('modal-animate');
+      void card.offsetWidth;
+      card.classList.add('modal-animate');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      closeBtn.focus();
+    }
+
+    function closeVerificationPopup() {
+      var modal = document.getElementById('verificationPopup');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmAlert() {
+      openVerificationPopup(
+        'Emergency Confirmed',
+        'Emergency Confirmed. Alert forwarded to DRRM Team.',
+        'confirm'
+      );
+    }
+
+    function rejectAlert() {
+      openVerificationPopup(
+        'Alert Rejected',
+        'Alert rejected. No response required.',
+        'reject'
+      );
+    }
+
+    document.getElementById('verificationPopup').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeVerificationPopup();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeVerificationPopup();
+      }
+    });
+  </script>
+</body>
+
+</html>
